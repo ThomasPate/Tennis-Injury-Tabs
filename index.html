@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennis Injury Flip Cards - Tabs</title>
+
+<style>
+/* =========================================================
+   TENNIS INJURY TABS + FLIP CARDS
+   TILDA HTML BLOCK VERSION
+   ========================================================= */
+
+#tennis-injury-component,
+#tennis-injury-component * {
+  font-family: TildaSans, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+#tennis-injury-component {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* =========================================================
+   CATEGORY TABS
+   ========================================================= */
+
+.injury-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 14px;
+}
+
+.injury-tab {
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 12px;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: TildaSans, Arial, sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  opacity: .72;
+  transition: opacity .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.injury-tab:hover { opacity: .9; }
+.injury-tab[aria-selected="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.16), 0 5px 14px rgba(0,0,0,.12);
+  transform: translateY(-1px);
+}
+
+#tournament-enders-button { background: #2F8C3D; }
+#season-enders-button { background: #F07337; }
+#career-enders-button { background: #D93F3F; }
+
+.injury-tab:focus-visible {
+  outline: 3px solid #4d90fe;
+  outline-offset: 3px;
+}
+
+.injury-section-content {
+  display: none;
+  width: 100%;
+  padding: 30px 10px 20px;
+  background: #f5f5f5;
+  border-radius: 14px;
+}
+
+.injury-section-content.is-open { display: block; }
+
+/* =========================================================
+   CARD GRID
+   ========================================================= */
+
+.cards-grid {
+  width: 100%;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 24px;
+}
+
+/* =========================================================
+   FLIP CARD
+   ========================================================= */
+
+.injury-card-wrapper {
+  width: 100%;
+  height: 330px;
+
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.injury-card {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  cursor: pointer;
+
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+
+  transition:
+    transform 0.65s cubic-bezier(.4, .2, .2, 1);
+
+  outline: none;
+}
+
+.injury-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.injury-card:focus-visible {
+  outline: 3px solid #4d90fe;
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
+/* =========================================================
+   FRONT + BACK
+   ========================================================= */
+
+.injury-card-front,
+.injury-card-back {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.14);
+}
+
+/* =========================================================
+   FRONT
+   ========================================================= */
+
+.injury-card-front {
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+}
+
+.injury-card-image {
+  display: block;
+
+  width: 100%;
+  height: 220px;
+
+  object-fit: cover;
+
+  background: #dddddd;
+  color: #111111;
+}
+
+.injury-card-front-content {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 18px;
+
+  text-align: center;
+}
+
+.injury-card-title {
+  margin: 0;
+
+  color: #111111;
+
+  font-family: TildaSans, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.flip-hint {
+  margin-top: 8px;
+
+  color: #777777;
+
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   BACK
+   ========================================================= */
+
+.injury-card-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+
+  background: #111111;
+  color: #ffffff;
+
+  text-align: center;
+
+  transform: rotateY(180deg);
+}
+
+.injury-card-back-content {
+  width: 100%;
+  max-width: 400px;
+}
+
+.injury-card-back-title {
+  margin: 0 0 14px;
+
+  color: #ffffff;
+
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.injury-card-back-text {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.flip-back-hint {
+  margin-top: 24px;
+
+  color: #aaaaaa;
+
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .injury-card-wrapper {
+    height: 320px;
+  }
+
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  #tennis-injury-component {
+    padding: 10px 5px;
+  }
+
+  .injury-section-header {
+    min-height: 58px;
+    padding: 16px 18px;
+
+    font-size: 19px;
+  }
+
+  .injury-section-content {
+    padding: 20px 5px 15px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .injury-card-wrapper {
+    height: 340px;
+  }
+
+  .injury-card-image {
+    height: 225px;
+  }
+
+  .injury-card-title {
+    font-size: 21px;
+  }
+
+  .injury-card-back {
+    padding: 25px;
+  }
+
+  .injury-card-back-text {
+    font-size: 16px;
+  }
+
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .injury-card,
+  .injury-tab {
+    transition: none;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="tennis-injury-component">
+
+<div class="injury-tabs" role="tablist" aria-label="Tennis injury categories">
+  <button class="injury-tab" type="button" role="tab" id="tournament-enders-button" aria-controls="tournament-enders-content" aria-selected="true" tabindex="0">Tournament-Enders</button>
+  <button class="injury-tab" type="button" role="tab" id="season-enders-button" aria-controls="season-enders-content" aria-selected="false" tabindex="-1">Season-Enders</button>
+  <button class="injury-tab" type="button" role="tab" id="career-enders-button" aria-controls="career-enders-content" aria-selected="false" tabindex="-1">Career-Enders</button>
+</div>
+
+
+<!-- =======================================================
+     TOURNAMENT-ENDERS
+     ======================================================= -->
+
+<section class="injury-section-content is-open" id="tournament-enders-content" role="tabpanel" aria-labelledby="tournament-enders-button">
+
+
+
+
+
+<div class="cards-grid">
+
+<!-- =====================================================
+     ACUTE WRIST TENDONITIS
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Acute Wrist Tendonitis. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/dNe6TyX_laM/download?force=true"
+  alt="Close-up of a person holding their wrist, illustrating wrist tendon pain, source: https://unsplash.com/photos/person-in-blue-shirt-showing-left-hand-dNe6TyX_laM"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Acute Wrist Tendonitis
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+2-3 weeks
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Towfiqu Barbhuiya
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     MINOR MUSCLE STRAINS
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Minor Muscle Strains. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/EouxhqlDnnQ/download?force=true"
+  alt="Athlete seated and stretching the backs of the legs, illustrating a muscle strain"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Minor Muscle Strains
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+1-3 weeks
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: GMB Fitness
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     GRADE 1 ANKLE SPRAIN
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Grade 1 Ankle Sprain. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/L1kLSwdclYQ/download?force=true"
+  alt="Person holding an ankle and foot, illustrating an ankle sprain"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Grade 1 Ankle Sprain
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+1-2 weeks
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Imani Bahati
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- =======================================================
+     SEASON-ENDERS
+     ======================================================= -->
+
+<section class="injury-section-content" id="season-enders-content" role="tabpanel" aria-labelledby="season-enders-button" hidden>
+
+
+
+
+
+<div class="cards-grid">
+
+<!-- =====================================================
+     ACL TEAR
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="ACL Tear. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/EQ-53WaTNC4/download?force=true"
+  alt="Knee supported by a stabilizing brace, illustrating a serious knee ligament injury"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+ACL Tear
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+6-9 months
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Terry Schultz PT
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     ACHILLES TENDON RUPTURE
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Achilles Tendon Rupture. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/DL4DDQb8yjc/download?force=true"
+  alt="Person reaching toward the heel and ankle, illustrating Achilles tendon pain"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Achilles Tendon Rupture
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+6-12 months
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Jan Romero
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     SEVERE ABDOMINAL / OBLIQUE TEAR
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Severe Abdominal and Oblique Tear. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/pMQgDg_8z88/download?force=true"
+  alt="Person holding the abdominal area, illustrating an abdominal muscle injury"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Severe Abdominal/Oblique Tear
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Recovery Time
+</h3>
+
+<p class="injury-card-back-text">
+3-6 months
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Jannes Jacobs
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+</section>
+
+
+<!-- =======================================================
+     CAREER-ENDERS
+     ======================================================= -->
+
+<section class="injury-section-content" id="career-enders-content" role="tabpanel" aria-labelledby="career-enders-button" hidden>
+
+
+
+
+
+<div class="cards-grid">
+
+<!-- =====================================================
+     WRIST INJURIES
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Wrist Injuries. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/3AsiVDsZnHg/download?force=true"
+  alt="Close-up of a person holding their wrist, illustrating a chronic wrist injury"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Wrist Injuries
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Long-Term Effect
+</h3>
+
+<p class="injury-card-back-text">
+Changes how the ball feels and the power and spin of the stroke
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Towfiqu barbhuiya
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     SEVERE KNEE AND PATELLAR INJURIES
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Severe Knee and Patellar Injuries. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/EQ-53WaTNC4/download?force=true"
+  alt="Knee supported by a stabilizing brace, illustrating a serious knee and patellar injury"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Severe Knee and Patellar Injuries
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Long-Term Effect
+</h3>
+
+<p class="injury-card-back-text">
+Decreases loading capacity in the legs leading to slower footwork and less base control
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+
+<!-- =====================================================
+     DEGENERATIVE AND CHRONIC BACK INJURIES
+     ===================================================== -->
+
+<div class="injury-card-wrapper">
+
+<div
+  class="injury-card"
+  tabindex="0"
+  role="button"
+  aria-label="Degenerative and Chronic Back Injuries. Press Enter or Space to flip the card."
+  aria-pressed="false"
+>
+
+<div class="injury-card-front">
+
+<img
+  class="injury-card-image"
+  src="https://unsplash.com/photos/rGBCP9MKZfo/download?force=true"
+  alt="Person holding the lower back, illustrating chronic back pain"
+>
+
+<div class="injury-card-front-content">
+<div>
+
+<h3 class="injury-card-title">
+Degenerative and Chronic Back Injuries
+</h3>
+
+<div class="flip-hint">
+Click or tap to flip
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="injury-card-back">
+<div class="injury-card-back-content">
+
+<h3 class="injury-card-back-title">
+Long-Term Effect
+</h3>
+
+<p class="injury-card-back-text">
+Causes nerve damage, serve weakness, and inability to generate power from hip rotation
+</p>
+
+<div class="flip-back-hint">
+Free-Use Unsplash: Adrian Stef
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+</section>
+
+</div>
+
+
+<script>
+/* =========================================================
+   ACCORDION + FLIP CARD JAVASCRIPT
+   ========================================================= */
+
+(function () {
+
+  const component =
+    document.getElementById('tennis-injury-component');
+
+  if (!component) {
+    return;
+  }
+
+
+   /* =======================================================
+      ACCESSIBLE CATEGORY TABS
+      ======================================================= */
+
+   const tabs = Array.from(component.querySelectorAll('[role="tab"]'));
+   const panels = Array.from(component.querySelectorAll('[role="tabpanel"]'));
+
+   function activateTab(tab, moveFocus) {
+     const panelId = tab.getAttribute('aria-controls');
+
+     tabs.forEach(function (item) {
+       const selected = item === tab;
+       item.setAttribute('aria-selected', selected ? 'true' : 'false');
+       item.setAttribute('tabindex', selected ? '0' : '-1');
+     });
+
+     panels.forEach(function (panel) {
+       const selected = panel.id === panelId;
+       panel.classList.toggle('is-open', selected);
+       panel.hidden = !selected;
+     });
+
+     if (moveFocus) tab.focus();
+   }
+
+   tabs.forEach(function (tab, index) {
+     tab.addEventListener('click', function () {
+       activateTab(tab, false);
+     });
+
+     tab.addEventListener('keydown', function (event) {
+       let nextIndex = index;
+       if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+         nextIndex = (index + 1) % tabs.length;
+       } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+         nextIndex = (index - 1 + tabs.length) % tabs.length;
+       } else if (event.key === 'Home') {
+         nextIndex = 0;
+       } else if (event.key === 'End') {
+         nextIndex = tabs.length - 1;
+       } else {
+         return;
+       }
+       event.preventDefault();
+       activateTab(tabs[nextIndex], true);
+     });
+   });
+
+  /* =======================================================
+     FLIP CARDS
+     ======================================================= */
+
+  const cards =
+    component.querySelectorAll('.injury-card');
+
+
+  cards.forEach(function (card) {
+
+
+    function flipCard() {
+
+      const isFlipped =
+        card.classList.toggle('is-flipped');
+
+
+      card.setAttribute(
+        'aria-pressed',
+        isFlipped ? 'true' : 'false'
+      );
+
+    }
+
+
+    /* Mouse / touchscreen */
+
+    card.addEventListener(
+      'click',
+      flipCard
+    );
+
+
+    /* Keyboard accessibility */
+
+    card.addEventListener(
+      'keydown',
+      function (event) {
+
+        if (
+          event.key === 'Enter' ||
+          event.key === ' '
+        ) {
+
+          event.preventDefault();
+
+          flipCard();
+
+        }
+
+      }
+    );
+
+  });
+
+})();
+</script>
+
+</div>
+
+</body>
+</html>
